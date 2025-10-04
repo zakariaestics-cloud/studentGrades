@@ -12,6 +12,23 @@ function addStudent(Name, email, grades){
     studentData.push(student);
     return `Student ${Name} added successfully.`;
 }
+function handleInputs(){
+    let gradesArray= [];
+    let Add = document.getElementById("Add");
+    let name = document.getElementById("name");
+    let email = document.getElementById("email");
+    let math = document.getElementById("math");
+    let physics = document.getElementById("physics");
+    let philosophy = document.getElementById("philosophy");
+    let arabic = document.getElementById("arabic");
+    let english = document.getElementById("english");
+    let history = document.getElementById("history");
+    gradesArray= [math,physics,philosophy,arabic,english,history]
+    Add.addEventListener("click", ()=>{
+        console.log(addStudent(name.value,email.value,gradesArray))
+    })
+}
+console.log(handleInputs());
 // This function looks for a student by name in the studentData array. 
 function getStudent(Name){
     lowered = Name.toLowerCase(); // convert the input name to lowercase for comparison
