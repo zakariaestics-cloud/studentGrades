@@ -1,31 +1,45 @@
 const studentData = [];
+
 // I created a function to add a student to the studentData array.
 //  The function takes in the student's name, email, and an array of grades.
 //   It creates a student object and pushes it to the studentData array. 
 // The function returns a success message.
 function addStudent(Name, email, grades){
+    let filteredGrades=[];
+    filteredGrades= grades.filter((grade)=>typeof grade == "number")
     const student = {
         "Name": Name.toLowerCase(), // I stored names in lowercase to make searching easier
         "email": email,
-        "grades": grades
+        "grades": filteredGrades,
     }
     studentData.push(student);
     return `Student ${Name} added successfully.`;
 }
+console.log(addStudent("Alice", "alice@gmail.com", [15,19,,11,12,11,18])); // pass
+console.log(addStudent("Hamza", "alice@gmail.com", [15,0,5,2,10,11,17])); //fails
+console.log(addStudent("zakariae", "alice@gmail.com", [15,19,,18,18,19,15])); // high graded
+console.log(addStudent("Adil", "adil@gmail.com", [13,19,,17,18,19,13])); // high graded
+
+// testing console.log(addStudent("moustafa", "moustafa@gmail.com", [15,19,,11,12,11]));
 function handleInputs(){
     let gradesArray= [];
     let Add = document.getElementById("Add");
+
     let name = document.getElementById("name");
     let email = document.getElementById("email");
+
     let math = document.getElementById("math");
     let physics = document.getElementById("physics");
     let philosophy = document.getElementById("philosophy");
     let arabic = document.getElementById("arabic");
     let english = document.getElementById("english");
     let history = document.getElementById("history");
-    gradesArray= [math,physics,philosophy,arabic,english,history]
+    
+    console.log(gradesArray)
     Add.addEventListener("click", ()=>{
+        gradesArray= [Number(math.value),Number(physics.value),Number(philosophy.value),Number(arabic.value),Number(english.value),Number(history.value)]
         console.log(addStudent(name.value,email.value,gradesArray))
+        console.log(gradesArray)
     })
 }
 console.log(handleInputs());
@@ -42,6 +56,7 @@ function getStudent(Name){
         return false; // this will be sent to other function
     }
 }
+console.log(getStudent("zakariae"))
 // I couldn't delete the whole object because I don't have an id 
 function getStudentIndex(name){
     lowered = name.toLowerCase();
@@ -74,7 +89,6 @@ function calculateGrade(name){
     let avg = sum / student[0].grades.length;
     return avg.toFixed(2);
 }
-
 function testGrade(name){
     const avg = calculateGrade(name);
     if(avg>10){
@@ -90,54 +104,42 @@ function testGrade(name){
     }
 }
 // I need to show a list of students of the highest grades
-
-// console.log(div);
 function topStudents(){
-    let succeeded= []; // for array of arrays{name, grade}
     // This will store the names of students who passed 
-    for(const each of studentData){
-        let student = []; // temporary array to store name and grade
-        if(each.grades.reduce((a,b)=>a+b)/each.grades.length >10){
-            student.push(each.Name,each.grades.reduce((a,b)=>a+b)/each.grades.length);
-        } 
-        succeeded.push(student);
+    let arr=[];
+    studentData.map((student)=>{
+        if(student.grades.reduce((a,b)=>a+b)/student.grades.length>10){
+            arr.push(student);
+        }
+    });
+    return arr;
     }
-    // the sorting didn't work first due to some empty arrays 
-    
-    return succeeded;
-}
-function removeEmptyValuesOfTopStudents(){
-    succeeded= topStudents();
-    let filtered= succeeded.filter(student => student.length != 0);
-    return filtered;
-}
+
 function sortTopStudents(){
-    let filtered= removeEmptyValuesOfTopStudents();
-    filtered.sort((a,b) => b[1]-a[1]);
+    let filtered= topStudents();
+    filtered.sort((a,b)=>b.grades.reduce((one,two)=>one+two)- a.grades.reduce((one,two)=>one+two))
     return filtered;
 }
-const div= document.getElementById("div");
+const div= document.getElementById("inner-div");
+// connect display to the document so it shows at the begining. 
+console.log(displayTopStudents())
 function displayTopStudents(){
     succeeded= sortTopStudents();
-    // I looped through the succeeded array 
-    // and created elements to display the names and grades 
-    for(let i=0;i<succeeded.length;i++){
-        // This will filter out empty arrays 
-        if(succeeded[i].length!= 0){
-            // I am creating new elements 
-            let name= document.createElement("h3");
-        let grade= document.createElement("h4");
-        // assigning values than appending to the div 
-     name.textContent= `${succeeded[i][0]}`;
-     grade.textContent= `${succeeded[i][1].toFixed(2)}`;
-        div.appendChild(name);
-        div.appendChild(grade);
-        }
-    }
+    // this isn't best practicality which requires me to think 
+    // more about calculating the grade in someway and not having to do every time
+    // <  student.grades.reduce((a,b)=>a+b)/student.grades.length   >
+    const message = succeeded.map((student)=>`Student:<h2 class="studentName"> ${student.Name}:</h2> <h3 class="studentGrade">${student.grades.reduce((a,b)=>a+b)/student.grades.length}</h3><hr>`)
+    div.innerHTML = message;
+    const refreshBtn= document.createElement("button");
+    refreshBtn.className= "refresh";
+    refreshBtn.textContent= "Refresh"
+    div.appendChild(refreshBtn)
+    refreshBtn.addEventListener("click",()=>{displayTopStudents()})
 }
-console.log(addStudent("Alice", "alice@gmail.com", [15,19,,11,12,11])); // pass
-console.log(addStudent("Hamza", "alice@gmail.com", [15,0,5,2,10,11])); //fails
+// let's create functionality for the refresh button 
+
+
+displayTopStudents()
 console.log(testGrade("hamza"))
-console.log(addStudent("zakariae", "alice@gmail.com", [15,19,,18,18,19])); // high graded
-console.log(addStudent("Adil", "adil@gmail.com", [13,19,,17,18,19])); // high graded
-console.log(displayTopStudents())
+
+// console.log(displayTopStudents())

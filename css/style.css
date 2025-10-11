@@ -8,3 +8,30 @@ section{
     padding:10px;
     text-align:center;
 }
+#inner-div{
+    display:block;
+    background-color:rgb(63, 104, 140);
+    padding:10px;
+    width:200px;
+    max-width: 50%;
+    text-align: center;
+    margin:auto;
+    align-items: center;
+    color:antiquewhite
+}
+.refresh{
+    color:cyan;
+    border-radius: 10px;
+    border:none;
+    padding:8px;
+    color:brown;
+    font-size:20px;
+    
+}
+.refresh:hover{
+    cursor: pointer;
+    background: rgb(1, 200, 200);
+}
+.studentName{
+    
+}
